@@ -4,6 +4,18 @@ on:
   workflow_dispatch:
   release:
     types: [published]
+  push:
+    branches: [main]
+    paths: &build-paths
+      - "go/**"
+      - "ext/**"
+      - "lib/**"
+      - "bubbletea.gemspec"
+      - "Rakefile"
+      - "Gemfile.lock"
+      - ".github/workflows/build-gems.yml"
+  pull_request:
+    paths: *build-paths
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
