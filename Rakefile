@@ -28,7 +28,7 @@ begin
     "x86_64-linux-musl",
   ].freeze
 
-  RCD_NATIVE_RUBY = "4.1.0-preview2"
+  RCD_NATIVE_RUBY = "4.1.0"
 
   GO_PLATFORMS = {
     "aarch64-linux-gnu" => { goos: "linux", goarch: "arm64", cc: "aarch64-linux-gnu-gcc" },
