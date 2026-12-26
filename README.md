@@ -221,7 +221,7 @@ end
 
 **Requirements:**
 - Go 1.23+
-- Ruby 3.2+
+- Ruby 3.3+
 
 **Install dependencies:**
 

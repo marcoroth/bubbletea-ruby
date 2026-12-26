@@ -42,8 +42,8 @@ GEM
     lipgloss (0.2.0-x86_64-linux-gnu)
     lipgloss (0.2.0-x86_64-linux-musl)
     logger (1.7.0)
-    maxitest (7.0.0)
-      minitest (>= 6.0.0, < 6.1.0)
+    maxitest (7.2.1)
+      minitest (>= 6.0.0, < 6.2.0)
     minitest (6.0.0)
       prism (~> 1.5)
     parallel (1.27.0)
@@ -126,4 +126,4 @@ DEPENDENCIES
   rubocop
 
 BUNDLED WITH
-   2.6.9
+   4.1.4
