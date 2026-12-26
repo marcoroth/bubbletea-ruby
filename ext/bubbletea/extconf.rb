@@ -44,6 +44,11 @@ end
 
 go_lib_path = File.join(go_lib_dir, "libbubbletea.a")
 
+# Development and preview Rubies (RUBY_PATCHLEVEL == -1) refuse to load an
+# extension that does not export ruby_abi_version. Checked before $LDFLAGS is
+# changed, since mkmf cannot link its test programs with the flags below.
+check_ruby_abi = macro_defined?("RUBY_DLN_CHECK_ABI", "#include <ruby.h>")
+
 $LDFLAGS << " -L#{go_lib_dir}"
 $INCFLAGS << " -I#{go_lib_dir}"
 
@@ -51,6 +56,7 @@ case RbConfig::CONFIG["host_os"]
 when /darwin/
   $LDFLAGS << " -Wl,-load_hidden,#{go_lib_path}"
   $LDFLAGS << " -Wl,-exported_symbol,_Init_bubbletea"
+  $LDFLAGS << " -Wl,-exported_symbol,_ruby_abi_version" if check_ruby_abi
   $LDFLAGS << " -framework CoreFoundation -framework Security -framework SystemConfiguration"
   $LDFLAGS << " -lresolv"
 when /linux/

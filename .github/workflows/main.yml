@@ -12,9 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     name: Ruby ${{ matrix.ruby }}
     strategy:
+      fail-fast: false
       matrix:
+        # TODO: Add '4.1' once a lipgloss release ships native gems for Ruby 4.1, the bundle cannot install there until then
         ruby:
-          - '3.2'
           - '3.3'
           - '3.4'
           - '4.0'

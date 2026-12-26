@@ -28,6 +28,8 @@ begin
     "x86_64-linux-musl",
   ].freeze
 
+  RCD_NATIVE_RUBY = "4.1.0"
+
   GO_PLATFORMS = {
     "aarch64-linux-gnu" => { goos: "linux", goarch: "arm64", cc: "aarch64-linux-gnu-gcc" },
     "aarch64-linux-musl" => { goos: "linux", goarch: "arm64", cc: "aarch64-linux-musl-gcc" },
@@ -130,7 +132,8 @@ begin
         env = GO_PLATFORMS[platform]
 
         build_script = <<~BASH
-          curl -sSL https://go.dev/dl/go#{go_version}.linux-amd64.tar.gz -o /tmp/go.tar.gz && \
+          case "$(uname -m)" in aarch64|arm64) go_arch=arm64 ;; *) go_arch=amd64 ;; esac && \
+          curl -sSL https://go.dev/dl/go#{go_version}.linux-${go_arch}.tar.gz -o /tmp/go.tar.gz && \
           sudo tar -C /usr/local -xzf /tmp/go.tar.gz && \
           rm /tmp/go.tar.gz && \
           export PATH=$PATH:/usr/local/go/bin && \
@@ -138,13 +141,10 @@ begin
           mkdir -p build/#{env[:goos]}_#{env[:goarch]} && \
           CGO_ENABLED=1 CC=#{env[:cc]} GOOS=#{env[:goos]} GOARCH=#{env[:goarch]} go build -buildmode=c-archive -o build/#{env[:goos]}_#{env[:goarch]}/libbubbletea.a . && \
           cd .. && \
-          rm -f .ruby-version && \
-          rm -rf vendor/bundle && \
-          bundle install && \
           rake native:#{platform} gem RUBY_CC_VERSION='#{ENV.fetch("RUBY_CC_VERSION", nil)}'
         BASH
 
-        RakeCompilerDock.sh(build_script, platform: platform)
+        RakeCompilerDock.sh(build_script, platform: platform, ruby: RCD_NATIVE_RUBY)
       end
     end
   end
