@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # TODO: Add '4.1' once a lipgloss release ships native gems for Ruby 4.1, the bundle cannot install there until then
+        # TODO: Add '4.1' and update lipgloss to 0.3.0 once a glamour release supports Ruby 4.1
         ruby:
           - '3.3'
           - '3.4'

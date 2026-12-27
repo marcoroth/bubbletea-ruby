@@ -132,8 +132,8 @@ begin
         env = GO_PLATFORMS[platform]
 
         build_script = <<~BASH
-          case "$(uname -m)" in aarch64|arm64) go_arch=arm64 ;; *) go_arch=amd64 ;; esac && \
-          curl -sSL https://go.dev/dl/go#{go_version}.linux-${go_arch}.tar.gz -o /tmp/go.tar.gz && \
+          case "$(uname -m)" in aarch64|arm64) GO_ARCH=arm64 ;; *) GO_ARCH=amd64 ;; esac && \
+          curl -sSL https://go.dev/dl/go#{go_version}.linux-$GO_ARCH.tar.gz -o /tmp/go.tar.gz && \
           sudo tar -C /usr/local -xzf /tmp/go.tar.gz && \
           rm /tmp/go.tar.gz && \
           export PATH=$PATH:/usr/local/go/bin && \
